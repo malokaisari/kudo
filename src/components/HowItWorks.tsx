@@ -9,7 +9,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section>
+    <section id="how-it-works" className="scroll-mt-24">
       <SectionHead title="Three steps" hint="No signup" />
       <div className="grid gap-4 md:grid-cols-3">
         {STEPS.map(({ n, title, text, Icon }) => (

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { ConnectKitButton } from 'connectkit'
-import { motion } from 'framer-motion'
 import { Search } from 'lucide-react'
 import { Link, usePath } from '@/lib/router'
 import { LogoMark } from '@/components/ui'
@@ -45,10 +44,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
   }, [])
 
   return (
-    <motion.header
-      initial={{ y: -16, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+    <header
       className={`sticky top-0 z-40 px-4 py-3 transition-all duration-300 ${
         scrolled ? 'border-b border-[color:var(--line)] bg-[rgba(246,244,239,0.72)] backdrop-blur-xl' : 'border-b border-transparent'
       }`}
@@ -78,6 +74,6 @@ export function Header({ onSearch }: { onSearch: () => void }) {
           <Wallet />
         </div>
       </div>
-    </motion.header>
+    </header>
   )
 }

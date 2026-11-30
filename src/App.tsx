@@ -1,5 +1,4 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
 import { Header } from '@/components/Header'
 import { Home } from '@/components/Home'
 import { ProfilePage } from '@/components/ProfilePage'
@@ -41,16 +40,11 @@ export default function App() {
       <div className="relative">
         <Header onSearch={() => setSearching(true)} />
         <ErrorBoundary key={route.name}>
-          <motion.main
-            key={route.name === 'profile' ? `p:${route.handle}` : route.name}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, ease: [0.25, 0.1, 0.25, 1] }}
-          >
+          <main key={route.name === 'profile' ? `p:${route.handle}` : route.name} className="enter">
             {route.name === 'home' && <Home />}
             {route.name === 'profile' && <ProfilePage handle={route.handle} />}
             {route.name === 'me' && <MePage />}
-          </motion.main>
+          </main>
         </ErrorBoundary>
         {route.name !== 'home' && <Footer />}
       </div>

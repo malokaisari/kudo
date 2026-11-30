@@ -28,12 +28,7 @@ const SPECTRAL = 'linear-gradient(90deg,#5fbeff,#af8ff4,#f05c6b,#ffcd83,#7ef1b3)
 function Podium({ r, rank }: { r: Row; rank: number }) {
   const t = themeOf(r.theme)
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ type: 'spring', stiffness: 220, damping: 26, delay: rank * 0.06 }}
-    >
+    <div>
       <Link
         to={`/u/${r.handle}`}
         className={`glass lift group relative block overflow-hidden rounded-[28px] p-5 ${rank === 0 ? 'sm:pb-9' : ''}`}
@@ -58,7 +53,7 @@ function Podium({ r, rank }: { r: Row; rank: number }) {
           </div>
         </div>
       </Link>
-    </motion.div>
+    </div>
   )
 }
 

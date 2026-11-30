@@ -76,9 +76,7 @@ createRoot(document.getElementById('root')!).render(
         <ConnectKitProvider
           customTheme={{
             '--ck-font-family': "'DM Sans', sans-serif",
-            '--ck-border-radius': '24px',
-            '--ck-overlay-background': 'rgba(15,36,56,0.3)',
-            '--ck-overlay-backdrop-filter': 'blur(10px)',
+            '--ck-overlay-background': 'rgba(15,36,56,0.4)',
             '--ck-body-background': '#ffffff',
             '--ck-body-color': '#0f2438',
             '--ck-body-color-muted': '#4f5d6b',

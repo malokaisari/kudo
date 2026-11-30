@@ -10,7 +10,6 @@ import { Supporters } from '@/components/Supporters'
 import { ProfileForm, type FormValues } from '@/components/ProfileForm'
 import { LiveFeed } from '@/components/LiveFeed'
 import { ShareBar } from '@/components/ShareBar'
-import { ActionButton } from '@/components/ActionButton'
 import { Avatar, Count, Skeleton } from '@/components/ui'
 import { topSupporters, useMyProfile, useTips } from '@/hooks/useKudo'
 import { useSend } from '@/hooks/useSend'
@@ -97,17 +96,7 @@ export function MePage() {
     }
   }
 
-  if (!isConnected) {
-    return (
-      <div className="mx-auto max-w-md px-4 pt-24 text-center">
-        <h1 className="display text-5xl font-bold">Your page</h1>
-        <p className="mb-8 mt-3 text-[color:var(--muted)]">Connect to claim your handle.</p>
-        <ActionButton label="Connect wallet" onClick={() => undefined} />
-      </div>
-    )
-  }
-
-  if (isLoading) {
+  if (isConnected && isLoading) {
     return (
       <div className="mx-auto max-w-4xl px-4 pt-12">
         <Skeleton className="h-96" />
@@ -118,16 +107,21 @@ export function MePage() {
   if (!profile) {
     return (
       <div className="mx-auto max-w-4xl px-4 pb-24 pt-10">
-        <h1 className="display mb-6 text-5xl font-bold">Claim your handle</h1>
+        <h1 className="display mb-2 text-5xl font-bold">Claim your handle</h1>
+        <p className="mb-6 text-[color:var(--muted)]">
+          {isConnected ? 'Pick a name. It is yours for good.' : 'Pick a name now, connect your wallet when you are ready.'}
+        </p>
         <ProfileForm
           mode="claim"
           busy={busy}
           initial={{ handle: preset, name: '', bio: '', theme: 0 }}
           onSubmit={(v) => void claim(v)}
         />
-        <div className="mt-4 max-w-xl">
-          <SentTips />
-        </div>
+        {isConnected && (
+          <div className="mt-4 max-w-xl">
+            <SentTips />
+          </div>
+        )}
       </div>
     )
   }

@@ -43,10 +43,10 @@ export function HeroPreview({ handle }: { handle: string }) {
           aria-hidden
           className="pointer-events-none absolute -inset-10 -z-10 rounded-full blur-3xl"
           style={{ background: gradient(t), opacity: 0.45 }}
-          initial={{ opacity: 0 }}
+          initial={{ opacity: 0.45 }}
           animate={{ opacity: 0.45 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.9 }}
+          transition={{ duration: 0.25 }}
         />
       </AnimatePresence>
 

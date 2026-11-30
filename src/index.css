@@ -11,6 +11,7 @@
   --line: rgba(15, 36, 56, 0.09);
   --line-strong: rgba(15, 36, 56, 0.18);
   --card: rgba(255, 255, 255, 0.72);
+  --surface-solid: #ffffff;
   --accent: #122d45;
   --focus: #85b1ed;
   --success: #1a8047;
@@ -308,5 +309,51 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
+  }
+}
+
+/* Short entrance: content is already visible, this only nudges it in. */
+@keyframes enter {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+}
+.enter {
+  animation: enter 0.22s ease-out both;
+}
+
+/* FAQ accordion: animates height through grid rows, no measuring needed. */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+.faq-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+.faq-panel > div {
+  overflow: hidden;
+}
+
+/* Wallet modal: keep it above everything (including the Studio badge) and out of reach of page styles. */
+#__CONNECTKIT__ {
+  position: relative;
+  z-index: 2147483000;
+}
+#__CONNECTKIT__,
+#__CONNECTKIT__ * {
+  scroll-behavior: auto;
+}
+body:has(#__CONNECTKIT__ [role='dialog']) a[href='https://studio.arc.io/'] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }
