@@ -74,17 +74,23 @@ export function ProfilePage({ handle }: { handle: string }) {
               <div className="text-[color:var(--muted)]">@{profile.handle}</div>
               {profile.bio && <p className="mt-3 max-w-md text-pretty text-[color:var(--ink-2)]">{profile.bio}</p>}
 
-              <div className="mt-6 grid grid-cols-2 gap-3">
+              <div className="mt-6 grid grid-cols-3 gap-3">
                 <div className="inner rounded-2xl p-4">
                   <div className="label">Received</div>
-                  <div className="display mt-1 text-3xl font-bold">
+                  <div className="display mt-1 truncate text-2xl font-bold sm:text-3xl">
                     <Count value={toNumber(profile.received)} />
                   </div>
                 </div>
                 <div className="inner rounded-2xl p-4">
                   <div className="label">Tips</div>
-                  <div className="display mt-1 text-3xl font-bold">
+                  <div className="display mt-1 truncate text-2xl font-bold sm:text-3xl">
                     <Count value={Number(profile.tipCount)} prefix="" digits={0} />
+                  </div>
+                </div>
+                <div className="inner rounded-2xl p-4">
+                  <div className="label">Fans</div>
+                  <div className="display mt-1 truncate text-2xl font-bold sm:text-3xl tabular-nums">
+                    {new Set(all.map((t) => t.from)).size}
                   </div>
                 </div>
               </div>

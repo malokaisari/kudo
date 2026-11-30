@@ -1,6 +1,6 @@
 import { Suspense, lazy, useState } from 'react'
 import { motion } from 'framer-motion'
-import { QrCode } from 'lucide-react'
+import { Check, QrCode } from 'lucide-react'
 import { useAccount } from 'wagmi'
 import { toast } from 'sonner'
 import { EarningsChart } from '@/components/EarningsChart'
@@ -17,9 +17,47 @@ import { useSend } from '@/hooks/useSend'
 import { Link } from '@/lib/router'
 import { KUDO_ADDRESS, kudoAbi, normalizeHandle } from '@/lib/kudo'
 import { isRejected, parseError } from '@/lib/errors'
-import { toNumber } from '@/lib/format'
+import { toNumber, usd } from '@/lib/format'
 
 const ShareCard = lazy(() => import('@/components/ShareCard').then((m) => ({ default: m.ShareCard })))
+
+function Tile({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="glass rounded-3xl p-5">
+      <div className="label">{label}</div>
+      <div className="display mt-1.5 truncate text-2xl font-bold tabular-nums sm:text-3xl">{value}</div>
+    </div>
+  )
+}
+
+function Checklist({ items }: { items: Array<{ label: string; done: boolean }> }) {
+  const left = items.filter((i) => !i.done).length
+  if (left === 0) return null
+  return (
+    <section className="glass rounded-[28px] p-5">
+      <div className="mb-3 flex items-center justify-between">
+        <span className="label">Getting started</span>
+        <span className="text-xs font-semibold text-[color:var(--muted)]">
+          {items.length - left}/{items.length}
+        </span>
+      </div>
+      <div className="space-y-2.5">
+        {items.map((i) => (
+          <div key={i.label} className="flex items-center gap-3">
+            <span
+              className={`flex size-6 items-center justify-center rounded-full border ${
+                i.done ? 'border-transparent bg-[color:var(--success)] text-white' : 'border-[color:var(--line-strong)]'
+              }`}
+            >
+              {i.done && <Check className="size-3.5" strokeWidth={3} />}
+            </span>
+            <span className={`text-sm font-medium ${i.done ? 'text-[color:var(--subtle)] line-through' : ''}`}>{i.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
 
 export function MePage() {
   const { isConnected } = useAccount()
@@ -129,6 +167,16 @@ export function MePage() {
         </div>
       </motion.section>
 
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Tile label="Received" value={`$${usd(profile.received)}`} />
+        <Tile label="Tips" value={profile.tipCount.toString()} />
+        <Tile
+          label="Average tip"
+          value={profile.tipCount > 0n ? `$${usd(profile.received / profile.tipCount)}` : '—'}
+        />
+        <Tile label="Supporters" value={String(new Set(all.map((t) => t.from)).size)} />
+      </div>
+
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-4">
           <section className="glass rounded-[32px] p-6">
@@ -149,6 +197,13 @@ export function MePage() {
           />
         </div>
         <div className="space-y-4">
+          <Checklist
+            items={[
+              { label: 'Claim your handle', done: true },
+              { label: 'Add a short bio', done: profile.bio.trim().length > 0 },
+              { label: 'Get your first tip', done: profile.tipCount > 0n },
+            ]}
+          />
           <LiveFeed handle={profile.handle} limit={8} title="Tips for you" compact />
           <Supporters list={topSupporters(all, 5)} />
           <SentTips />

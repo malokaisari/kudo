@@ -307,3 +307,19 @@ export function useSentTotal(address?: Address) {
   })
   return data
 }
+
+/** Creators ranked by volume since a unix time. Only tips with a known timestamp count. */
+export function windowed(events: TipEvent[], sinceSec: number, n = 10): Hot[] {
+  const m = new Map<string, Hot>()
+  for (const e of events) {
+    if (e.time === undefined || e.time < sinceSec) continue
+    const h = m.get(e.handle) ?? { handle: e.handle, total: 0n, count: 0 }
+    h.total += e.amount
+    h.count += 1
+    m.set(e.handle, h)
+  }
+  const list: Hot[] = []
+  m.forEach((h) => list.push(h))
+  list.sort((a, b) => (a.total === b.total ? 0 : a.total > b.total ? -1 : 1))
+  return list.slice(0, n)
+}

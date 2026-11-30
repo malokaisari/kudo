@@ -32,7 +32,7 @@ Social USDC tipping on Arc Testnet. Creators claim a permanent handle and profil
 - Contract integration suite (53 checks, fork of Arc Testnet) passed against the deployed address.
 - Features: live feed with times, top supporters, earnings chart, tip alerts (toast), share card PNG + QR (`qrcode`), `?amount=` prefilled tip links, Ctrl/Cmd K search.
 
-- Also: trending creators (volume over the latest 150 tips), supporter tiers ($5/$25/$100), "Tips you sent" (event filter on the indexed `from`), `/embed/:handle` iframe widget, error boundary, lazy-loaded share card and search.
+- Also: hero live preview (`HeroPreview`, follows the typed handle), tip `Ticker`, leaderboard tabs Today / 7 days / All time (windows are computed from tip events that have a timestamp), creator dashboard tiles + getting-started checklist, supporter tiers ($5/$25/$100), "Tips you sent" (event filter on the indexed `from`), `/embed/:handle` iframe widget, error boundary, lazy-loaded share card and search.
 
 ## Design
 

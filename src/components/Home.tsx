@@ -1,16 +1,18 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { ClaimBox } from '@/components/ClaimBox'
+import { HeroPreview } from '@/components/HeroPreview'
+import { Ticker } from '@/components/Ticker'
+import { HowItWorks } from '@/components/HowItWorks'
 import { LiveFeed } from '@/components/LiveFeed'
 import { Leaderboard } from '@/components/Leaderboard'
 import { Fresh } from '@/components/Fresh'
 import { Footer } from '@/components/Footer'
 import { Count, SectionHead, Skeleton } from '@/components/ui'
 import { Supporters } from '@/components/Supporters'
-import { Trending } from '@/components/Trending'
 import { topSupporters, useStats, useTips } from '@/hooks/useKudo'
 import { toNumber } from '@/lib/format'
-import { KUDO_ADDRESS } from '@/lib/kudo'
+import { KUDO_ADDRESS, normalizeHandle } from '@/lib/kudo'
 
 const rise = (i: number) => ({
   initial: { opacity: 0, y: 18 },
@@ -30,11 +32,12 @@ function Stat({ label, children }: { label: string; children: ReactNode }) {
 export function Home() {
   const { volume, tips, creators, isLoading } = useStats()
   const { all } = useTips(undefined, 6)
+  const [draft, setDraft] = useState('')
 
   return (
     <>
       <div className="mx-auto max-w-6xl px-4">
-        <section className="grid items-center gap-12 pb-24 pt-10 lg:grid-cols-[1.15fr_1fr] lg:pt-20">
+        <section className="grid items-center gap-14 pb-20 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:pt-20">
           <div>
             <motion.div {...rise(0)} className="glass mb-7 inline-flex items-center gap-2 rounded-full py-1.5 pl-3 pr-4">
               <span className="pulse-dot size-2 rounded-full bg-[color:var(--success)]" />
@@ -43,7 +46,7 @@ export function Home() {
 
             <motion.h1
               {...rise(1)}
-              className="display text-balance text-[clamp(3.2rem,9vw,6.6rem)] font-bold leading-[0.92]"
+              className="display text-balance text-[clamp(3.4rem,9.5vw,7rem)] font-bold leading-[0.9]"
             >
               Get tipped
               <br />
@@ -51,7 +54,7 @@ export function Home() {
               <span className="relative inline-block">
                 USDC
                 <span
-                  className="absolute -bottom-1 left-0 h-[6px] w-full rounded-full"
+                  className="absolute -bottom-1 left-0 h-[7px] w-full rounded-full"
                   style={{ background: 'linear-gradient(90deg,#5fbeff,#af8ff4,#f05c6b,#ffcd83,#7ef1b3)' }}
                 />
               </span>
@@ -63,12 +66,12 @@ export function Home() {
             </motion.p>
 
             <motion.div {...rise(3)} className="mt-9">
-              <ClaimBox />
+              <ClaimBox value={draft} onChange={setDraft} />
             </motion.div>
 
             <motion.div
               {...rise(4)}
-              className="mt-12 grid max-w-md grid-cols-3 gap-4 border-t border-[color:var(--line)] pt-6 sm:gap-10"
+              className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-[color:var(--line)] pt-6 sm:gap-10"
             >
               <Stat label="Volume">
                 {isLoading || volume === undefined ? (
@@ -94,28 +97,26 @@ export function Home() {
             </motion.div>
           </div>
 
-          <motion.div {...rise(3)} className="relative">
-            <div
-              className="pointer-events-none absolute -inset-6 -z-10 rounded-[48px] opacity-60 blur-3xl"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(95,190,255,0.35), rgba(175,143,244,0.3), rgba(255,205,131,0.35))',
-              }}
-            />
-            <LiveFeed limit={6} />
+          <motion.div {...rise(3)}>
+            <HeroPreview handle={normalizeHandle(draft)} />
           </motion.div>
         </section>
+      </div>
 
+      <Ticker />
+
+      <div className="mx-auto max-w-6xl px-4">
         {!KUDO_ADDRESS && (
-          <div className="glass mb-12 rounded-3xl p-6 text-sm">Contract address missing. Set VITE_KUDO_ADDRESS.</div>
+          <div className="glass mt-12 rounded-3xl p-6 text-sm">Contract address missing. Set VITE_KUDO_ADDRESS.</div>
         )}
 
-        <div className="space-y-24 pb-24">
-          <Trending events={all} />
+        <div className="space-y-24 pb-24 pt-24">
+          <HowItWorks />
           <Leaderboard />
           <section>
             <SectionHead title="Community" hint="Live from Arc" />
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 lg:grid-cols-3">
+              <LiveFeed limit={6} />
               <Supporters list={topSupporters(all, 5)} title="Biggest fans" />
               <Fresh />
             </div>

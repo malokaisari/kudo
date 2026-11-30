@@ -1,6 +1,6 @@
 # Kudo
 
-Claim a handle, share one link, get tipped in USDC on Arc. Creators have a profile page, fans tip with a note, and every tip goes straight to the creator's wallet. A live feed, an all-time leaderboard and top supporters show the activity. Creators get an earnings chart, tip alerts, and a downloadable share card with a QR code and optional preset amount. Search any handle with Ctrl/Cmd K. Home shows trending creators, supporters earn Bronze, Silver and Gold tiers, anyone can review the tips they sent, and creators can embed a tip widget on their own site.
+Claim a handle, share one link, get tipped in USDC on Arc. Creators have a profile page, fans tip with a note, and every tip goes straight to the creator's wallet. A live feed, an all-time leaderboard and top supporters show the activity. Creators get an earnings chart, tip alerts, and a downloadable share card with a QR code and optional preset amount. Search any handle with Ctrl/Cmd K. Home has a live preview of the page you are claiming, a scrolling strip of the latest tips, and Today / 7 days / All time leaderboards. Supporters earn Bronze, Silver and Gold tiers, anyone can review the tips they sent, and creators can embed a tip widget on their own site.
 
 Built with [Arc Studio](https://studio.arc.io)
 
